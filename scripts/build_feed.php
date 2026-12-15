@@ -24,7 +24,7 @@ if (!$user || !$pass) {
 |
 */
 
-$indexUrl = $baseUrl
+$indexUrl = $baseUrl;
     . '?CatalogCategory=true'
     . '&CatalogGroupId=PHILIPS';
   //  . '&j_u=' . urlencode($user)
@@ -178,9 +178,13 @@ function logLine(string $message): void
 |--------------------------------------------------------------------------
 */
 
-function fetchXml(string $url): ?string
+function fetchXml(string $url, array $params = []): ?string
 {
     global $user, $pass;
+
+    $params['j_u'] = $user;
+    $params['j_p'] = $pass;
+    
     $ch = curl_init($url);
 
     curl_setopt_array($ch, [
@@ -197,9 +201,7 @@ function fetchXml(string $url): ?string
 
         CURLOPT_POST => true,
 
-        CURLOPT_POSTFIELDS => http_build_query([
-            'j_u' => $user,
-            'j_p' => $pass,
+        CURLOPT_POSTFIELDS => http_build_query($params),
         ]),
         
         CURLOPT_ENCODING => '',
@@ -743,7 +745,9 @@ function getMatchingProductsXml(
 logLine("START");
 logLine("Loading ALSO catalog index...");
 
-$indexXml = fetchXml($indexUrl);
+$indexXml = fetchXml($indexUrl, [
+    'CatalogCategory' => 'true',
+]);
 
 if ($indexXml === null || $indexXml === '') {
 
@@ -825,13 +829,9 @@ foreach ($feeds as $propertyId => $feedRule) {
     );
 
 
-    $url = $baseUrl
- //       . '?j_u=' . urlencode($user)
- //       . '&j_p=' . urlencode($pass)
-        . '&propertyId=' . urlencode($propertyId);
-
-
-    $xml = fetchXml($url);
+    $xml = fetchXml($baseUrl, [
+        'propertyId' => $propertyId,
+    ]);
 
 
     if ($xml === null || $xml === '') {
