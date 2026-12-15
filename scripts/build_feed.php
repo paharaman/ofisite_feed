@@ -25,11 +25,6 @@ if (!$user || !$pass) {
 */
 
 $indexUrl = $baseUrl;
-    . '?CatalogCategory=true'
-    . '&CatalogGroupId=PHILIPS';
-  //  . '&j_u=' . urlencode($user)
-  //  . '&j_p=' . urlencode($pass);
-
 
 /*
 |--------------------------------------------------------------------------
