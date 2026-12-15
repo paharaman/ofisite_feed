@@ -186,23 +186,13 @@ function fetchXml(string $url, array $params = []): ?string
         CURLOPT_RETURNTRANSFER => true,
         CURLOPT_TIMEOUT => 10,
         CURLOPT_CONNECTTIMEOUT => 3,
-        CURLOPT_FOLLOWLOCATION => true,
         CURLOPT_SSL_VERIFYPEER => true,
-
-        CURLOPT_USERAGENT =>
-            'Mozilla/5.0 (Windows NT 10.0; Win64; x64) '
-            . 'AppleWebKit/537.36 (KHTML, like Gecko) '
-            . 'Chrome/122.0 Safari/537.36',
-
+        CURLOPT_IPRESOLVE => CURL_IPRESOLVE_V4,
+    
         CURLOPT_POST => true,
         CURLOPT_POSTFIELDS => http_build_query($params),
-
-        CURLOPT_ENCODING => '',
-
+    
         CURLOPT_HTTPHEADER => [
-            'Accept: application/xml,text/xml,*/*',
-            'Cache-Control: no-cache',
-            'Pragma: no-cache',
             'Content-Type: application/x-www-form-urlencoded',
         ],
     ]);
