@@ -179,7 +179,7 @@ function fetchXml(string $url, array $params = []): ?string
 
     $params['j_u'] = $user;
     $params['j_p'] = $pass;
-    
+
     $ch = curl_init($url);
 
     curl_setopt_array($ch, [
@@ -195,10 +195,8 @@ function fetchXml(string $url, array $params = []): ?string
             . 'Chrome/122.0 Safari/537.36',
 
         CURLOPT_POST => true,
-
         CURLOPT_POSTFIELDS => http_build_query($params),
-        ]),
-        
+
         CURLOPT_ENCODING => '',
 
         CURLOPT_HTTPHEADER => [
@@ -229,7 +227,6 @@ function fetchXml(string $url, array $params = []): ?string
 
     return trim($response);
 }
-
 
 /*
 |--------------------------------------------------------------------------
