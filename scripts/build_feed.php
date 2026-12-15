@@ -26,9 +26,9 @@ if (!$user || !$pass) {
 
 $indexUrl = $baseUrl
     . '?CatalogCategory=true'
-    . '&CatalogGroupId=PHILIPS'
-    . '&j_u=' . urlencode($user)
-    . '&j_p=' . urlencode($pass);
+    . '&CatalogGroupId=PHILIPS';
+  //  . '&j_u=' . urlencode($user)
+  //  . '&j_p=' . urlencode($pass);
 
 
 /*
@@ -180,6 +180,7 @@ function logLine(string $message): void
 
 function fetchXml(string $url): ?string
 {
+    global $user, $pass;
     $ch = curl_init($url);
 
     curl_setopt_array($ch, [
@@ -194,13 +195,20 @@ function fetchXml(string $url): ?string
             . 'AppleWebKit/537.36 (KHTML, like Gecko) '
             . 'Chrome/122.0 Safari/537.36',
 
-        CURLOPT_HTTPGET => true,
+        CURLOPT_POST => true,
+
+        CURLOPT_POSTFIELDS => http_build_query([
+            'j_u' => $user,
+            'j_p' => $pass,
+        ]),
+        
         CURLOPT_ENCODING => '',
 
         CURLOPT_HTTPHEADER => [
             'Accept: application/xml,text/xml,*/*',
             'Cache-Control: no-cache',
             'Pragma: no-cache',
+            'Content-Type: application/x-www-form-urlencoded',
         ],
     ]);
 
@@ -818,8 +826,8 @@ foreach ($feeds as $propertyId => $feedRule) {
 
 
     $url = $baseUrl
-        . '?j_u=' . urlencode($user)
-        . '&j_p=' . urlencode($pass)
+ //       . '?j_u=' . urlencode($user)
+ //       . '&j_p=' . urlencode($pass)
         . '&propertyId=' . urlencode($propertyId);
 
 
